@@ -1,0 +1,9 @@
+ionic.cmd serve --host=localhost
+
+ionic.cmd cap run android -l --external
+
+npm.cmd run typecheck
+npm.cmd run lint
+
+Format files:
+.\node_modules\.bin\prettier.cmd src/app/layouts/MainTabs.vue src/features/inventory/pages/InventoryPage.vue src/features/more/pages/MorePage.vue src/features/products/pages/ProductsPage.vue --write

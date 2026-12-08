@@ -1,0 +1,9 @@
+{
+    "name":  "Stock Flow Mobile",
+    "integrations":  {
+                         "capacitor":  {
+
+                                       }
+                     },
+    "type":  "vue-vite"
+}

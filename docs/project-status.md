@@ -1,0 +1,13 @@
+# Project status
+
+As of2026-12-08: Task07 — Existing Stock Flow API Contract Review complete with documented limitations. Phase1 Tasks01–06 remain complete. Phase2 review identifies40 controller HTTP actions, actual Identity cookie/CSRF authentication, role policies/capabilities, DTO/error/pagination and operation-specific concurrency/replay contracts. See api-contracts.md and handovers/task-07.md.
+
+Backend reviewed: C:\Sites\stock-flow, main HEAD8dfd7aa plus dirty stock-count application/persistence/migration/tests. Domain count lifecycle exists; public count API/handler registration/policies/me/error mapping/React integration unfinished. No verified current backend task number or passing fresh backend regression claimed. Existing backend read-only throughout; no source/config/package/service/database/device/network/Git mutations.
+
+Approved decisions: USB+HTTPS local development direction; Fetch-first minimal Task08 client; Task09 renamed Authentication & Secure Session Handling, keep numbering/sequence08–11. These do not authorize actual backend CORS/certificate/device/network changes. No JWT/refresh-token support invented, no secure storage plugin selected.
+
+Task07 verification scope agreed documentation-only: static source/React/test-reference/document/Git checks and40-action count. No runtime requests/services, OpenAPI fetch, certificate trust inspection or tests/builds/APK repeats. Runtime mobile cookie/CSRF/TLS/CORS interoperability is a prerequisite for live integration, explicitly unverified. Client isolation tests can proceed independently; never claim end-to-end success before connectivity verified.
+
+Mobile application unchanged from Task06: four tabs, feature pages, shared headers/placeholders and system themes. Last observed Task06 baseline8 component/8 browser passes, typecheck/lint/coverage/build/sync/native build and user-confirmed packaged device lifecycle/theme/safe-area checks. Not rerun as Task07 results. Component coverage statements51.35%,branches42.85%,functions47.82%,lines48.57%; startup/shell gaps remain. Existing5 moderate/1 high dependency findings unresolved, no fresh audit or remediation.
+
+Git: backend dirty main8dfd7aa, mobile main/untracked files only. No staging, commits, remotes or branch changes. Original full35-task review remains partial; supplied Task07 independently establishes08–11; no12–35 reconstruction. Next: Task08 — HTTP Client & Centralized Error Handling, not started. Assistant test/document delegation persists; production implementation and device/backend changes remain user-controlled and explicitly scoped.

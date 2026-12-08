@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+
+  --ion-color-primary: #0f766e;
+  --ion-color-primary-rgb: 15, 118, 110;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0d6861;
+  --ion-color-primary-tint: #27847d;
+
+  --ion-background-color: #f5f7fb;
+  --ion-background-color-rgb: 245, 247, 251;
+  --ion-text-color: #17243b;
+  --ion-text-color-rgb: 23, 36, 59;
+
+  --sf-surface: #ffffff;
+  --sf-text-muted: #5b6b80;
+  --sf-border: #dce4ee;
+
+  --ion-toolbar-background: var(--sf-surface);
+  --ion-toolbar-color: var(--ion-text-color);
+  --ion-tab-bar-background: var(--sf-surface);
+  --ion-tab-bar-color: var(--sf-text-muted);
+  --ion-tab-bar-color-selected: var(--ion-color-primary);
+  --ion-tab-bar-border-color: var(--sf-border);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  :root.ios,
+  :root.md {
+    color-scheme: dark;
+
+    --ion-color-primary: #5eead4;
+    --ion-color-primary-rgb: 94, 234, 212;
+    --ion-color-primary-contrast: #102a27;
+    --ion-color-primary-contrast-rgb: 16, 42, 39;
+    --ion-color-primary-shade: #53cebb;
+    --ion-color-primary-tint: #6eecD8;
+
+    --ion-background-color: #111827;
+    --ion-background-color-rgb: 17, 24, 39;
+    --ion-text-color: #f1f5f9;
+    --ion-text-color-rgb: 241, 245, 249;
+
+    --sf-surface: #1f2937;
+    --sf-text-muted: #bac6d6;
+    --sf-border: #3b4758;
+
+    --ion-toolbar-background: var(--sf-surface);
+    --ion-toolbar-color: var(--ion-text-color);
+    --ion-tab-bar-background: var(--sf-surface);
+    --ion-tab-bar-color: var(--sf-text-muted);
+    --ion-tab-bar-color-selected: var(--ion-color-primary);
+    --ion-tab-bar-border-color: var(--sf-border);
+  }
+}

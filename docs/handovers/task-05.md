@@ -1,0 +1,51 @@
+# STOCK FLOW MOBILE — TASK 05 COMPLETION REPORT
+
+- Status: Complete with documented limitations. Test foundation, automated checks, coverage, native build and user-confirmed packaged physical-device smoke verified.
+- Completion date: 2026-12-07 (Europe/Luxembourg).
+- Task objective: Reliable, meaningful testing foundation without artificial production functionality.
+- Previous handover review: Tasks01–04, actual architecture/config/lockfile/tests/workflow reviewed. Accepted roadmap deferral not blocker.
+- Initial testing infrastructure: Vitest5.1.2, VTU2.6.0, jsdom30.1.3, Playwright1.65.2. Integrated Vite config/jsdom/alias,1 static component and1 CSS-selected browser smoke; no setup/provider/coverage.
+- Initial verification results: User observed TypeScript0, lint pass,1 component/1 file pass,1 browser/1 file pass, production build2.69s; no full-run skip/failure reported. Existing warnings retained.
+- Selected testing strategy: Focused components plus browser redirect/direct route, reliable cleanup and broad honest source coverage. No independent business logic exists, so no artificial unit production code; representative docs-only async/mock examples not counted as executed tests.
+- Testing tools and versions: Retained versions above, TS5.9.3/Vite8.4.1/Ionic9.0.15/Capacitor8.6.3. Only @vitest/coverage-v8 exact5.1.2 added.
+- Dependencies added or removed: Coverage provider plus9 npm packages installed, audited546; existing6 findings (5 moderate,1 high) remain. No runner/DOM replacement, force/major override, native plugins, Pinia/API libraries.
+- Vitest configuration: Existing vite.config.ts retained; setupFiles unit/setup, isolate/clearMocks/restoreMocks/unstubGlobals/Envs explicit; globals/jsdom/include/alias retained. CoverageV8 all src TS/Vue excluding declarations only; no thresholds.
+- DOM testing environment: jsdom retained; no layout/paint/Android simulation. No blanket Ionic/API mocks.
+- Vue Test Utils configuration: enableAutoUnmount(afterEach) common setup; fresh mount per case; focused imported Ionic components, no unnecessary global plugin/router. No global VTU stubs/config mutation.
+- Test organization: Renamed example.spec.ts to HomePage.spec.ts (user); centralized unit/component and e2e retained. Actual setup responsibility added, no empty feature/support trees.
+- Unit testing conventions: AAA, descriptive behavior names, deliberate matchers/hooks/parameterization/independent state. No separate pure logic suite where no logic exists.
+- Component testing conventions: Full mount existing HomePage; exact title/welcome/link destination, new-tab/protection tokens. No production edits or test-only buttons/forms. jsdom title assertion not visibility proof.
+- Vue asynchronous testing conventions: await trigger/setValue/nextTick for render scheduling, await actual promises/flushPromises where appropriate; no sleep. No artificial async changes to static production page.
+- Ionic testing considerations: Shadow/custom elements/retention/transitions/native Back exceed jsdom scope. Browser checks visible first toolbar title, semantics/text locators where available; no full engine mocking.
+- Mocking conventions: stub/mock/spy/fake and vi.fn/spyOn/mock distinctions; clear/reset/restore differ. Reset implementations per case, restore globals/env/timers; prefer app-owned boundary; no speculative adapters to show mocks.
+- Test isolation strategy: Automatic unmount; explicit Vitest isolation/reset options; fresh wrapper; browser contexts; no global fake timers. Shuffle seeds41/97 each3 pass. Targeted single case1 pass/2 intentional skips; full runs no skip/failure.
+- Native integration testing strategy: Mock logic/adapter paths when real capabilities introduced; actual bridge/plugin/permissions/platform/errors require device testing. No native framework/emulator/plugins.
+- Code coverage configuration: provider5.1.2 matches Vitest peer; text/html/json-summary, coverage directory ignored, src/**/*.{ts,vue} include, d.ts exclude. No legitimate uncovered code excluded or arbitrary thresholds.
+- Coverage results: Statements60%(9/15), branches100%(6/6), functions88.88%(8/9), lines53.84%(7/13). HomePage100%; App/main/router unexecuted by component suite. Report JSON/HTML generated/inspected at file/summary level; browser coverage not merged. Compiled Vue counters not proof of all behavior.
+- Existing browser E2E runner: Playwright retained, two Pixel viewport entry routes, starts server5173; no native E2E claim.
+- Browser E2E improvements: Check / redirect and direct/home, URL/title visibility/welcome, role-selected documentation link and attributes. No external navigation/API or CSS-container dependency. Small Ionic toolbar locator needed for duplicate condensed title.
+- New or improved test cases: 3 component cases and2 parameterized route browser cases, replacing original2 smoke cases with meaningful assertions.
+- TypeScript verification: New npm typecheck covers app/unit/support/E2E; passed.
+- Lint results: Full ESLint/E2E types/Prettier passed after targeted formatting.
+- Unit test results: Vitest directory contains component suite,3 tests/1 file pass; no separate pure unit suite claimed.
+- Component test results:3 pass,0 failed/0 skipped full run; shuffled runs also pass.
+- Browser E2E test results:2 pass/1 spec file,3.3s;0 failed/0 skipped. Browser only.
+- Frontend build result: Passed209 modules/2.72s; existing loader/chunk warnings.
+- Capacitor synchronization result: Passed0.098s, packaged config unchanged.
+- Android debug build result: Initial host missing JAVA_HOME error; per-process documented JDK/SDK retry BUILD SUCCESSFUL3s,94 tasks24 executed/70 up-to-date; no persistent vars changed. APK4,828,294 bytes, existing timestamp2026-12-07 12:23:58; up-to-date APK not claimed newly packaged.
+- Physical Android verification: One authorized Pixel 10 observed by user. After instructed packaged APK update and smoke exercise, user confirmed all works as expected: launch/title/content, Home/reopen/Back, network-disabled local loading, WebView Console/origin checks. Installation outcome confirmed as part of overall exercise; separate adb install output was not supplied. No device action by assistant; no comprehensive Android certification claim.
+- Standard verification commands: docs/testing.md; existing once/watch/file/case commands retained/verified as noted; added typecheck/test:coverage; no CI/task runner.
+- Files created: tests/unit/setup.ts, tsconfig.test.json, docs/testing.md, this report.
+- Files modified: tests/unit/HomePage.spec.ts, tests/e2e/app.spec.ts, vite.config.ts test block, package.json/lockfile; continuity docs updated separately.
+- Files removed: User renamed example.spec.ts; no production files removed.
+- Documentation updates: Dedicated testing doc avoids duplicating everyday native workflow; references/conventions/status/history/AGENTS updated. Detailed educational examples documentation-only.
+- Technical decisions: Preserve working tools/architecture; one matching coverage provider; broad source coverage/no thresholds; deterministic cleanup/specific behavior, no artificial production features.
+- Existing Stock Flow repository changes: None by task actions; no backend dependency/status assumption or duplicated rules.
+- Git status: Read-only status showed only untracked files incl test config; no staging/commit/remote performed. Coverage/test-results/Playwright report ignored via verified rules; test sources not excluded.
+- Acceptance criteria results: Existing tools reviewed; baseline, meaningful component/browser tests, deterministic cleanup/repeatability, typecheck/lint/coverage/build/sync/native build and user-confirmed physical smoke verified. Conventions/educational examples documented; user delegated execution to save time. No formal assessment of learning or runtime validation of documentation-only teaching examples is claimed.
+- Known limitations: Static small page; no exercised form/store/API/native branches. Docs-only async/mock/watch examples not executed; no extensive flake guarantee. Coverage gaps/bootstrap and existing warnings/audit findings retained.
+- Deferred work: Actual API/store/native feature tests introduced with future features; no app or infrastructure invented for demos. Physical verification subsequently confirmed by user; no reduced-scope waiver used.
+- Recommended next task: Task06 — Mobile Application Shell, Navigation & Themes after closure; not started automatically.
+## Closure — 2026-12-07
+
+User confirmed all works as expected after final packaged update/smoke instructions. Task 05 complete with the existing security/tooling/coverage/limited-runtime findings retained. No production feature or native plugin introduced. No staging, commit, remote or device mutation by assistant. Task 06 — Mobile Application Shell, Navigation & Themes is next, not started. Documentation-only async/double examples and interactive watch remain clearly distinguished from executed checks.
