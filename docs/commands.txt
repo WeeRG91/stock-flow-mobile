@@ -7,3 +7,6 @@ npm.cmd run lint
 
 Format files:
 .\node_modules\.bin\prettier.cmd src/app/layouts/MainTabs.vue src/features/inventory/pages/InventoryPage.vue src/features/more/pages/MorePage.vue src/features/products/pages/ProductsPage.vue --write
+
+adb reverse tcp:7167 tcp:7167
+adb reverse --list

@@ -85,3 +85,44 @@ build includes vue-tsc before Vite; local vue-tsc.cmd --noEmit was verified sepa
 - Unresolved dependency audit and build warnings are in Task 02/03 handovers. Do not imply clean security from passing tests.
 - USB adb reverse is a documented possible alternative, not tested here. No generic forwarding command is presented as verified. Review installed help/docs before selecting it; remove any introduced mapping afterward.
 - Private IPs may change, guest Wi-Fi can isolate clients, VPN/firewall can affect routing, wrong host/port or stopped server breaks reload. Investigate actual symptoms; never disable firewall/AV, bypass TLS or add broad permanent cleartext permissions.
+## Task08 verified USB API + HTTPS workflow (2026-12-08)
+
+This supersedes earlier notes saying USB reverse was untested. API forwarding and LAN UI LiveReload are different mechanisms.
+
+1. Ensure local .env.local contains VITE_API_BASE_URL=https://localhost:7167 (public build-time config), matching declared placeholder in .env.example. Restart Vite/rebuild after changes; no credentials in VITE variables.
+2. Export the selected valid ASP.NET localhost PUBLIC certificate from Cert:\CurrentUser\My using Export-Certificate -Type CERT to android/app/src/debug/res/raw/stockflow_dev.cer. Select by inspected certificate identity/validity/SAN; verify HasPrivateKey=False. Never export private key. This machine-specific resource and .env.local are ignored. Current observed cert expires2027-01-22; after renewal inspect server-selected cert and re-export/rebuild.
+3. Debug source-set manifest and res/xml/network_security_config trust this certificate only for localhost, subdomains=false, cleartext=false; other hosts system roots. Release source set excludes these files. Verified debug merge includes them; release manifest/resource merge excludes them. A clone needs local public resource before debug build.
+4. Check device and mappings, then add only the API port if missing:
+
+```powershell
+adb devices -l
+adb reverse --list
+adb reverse tcp:7167 tcp:7167
+```
+
+Mapping can disappear on USB disconnect/ADB restart. After work, specific cleanup command (documented, not claimed executed): adb reverse --remove tcp:7167. Never remove unrelated mappings automatically.
+
+5. In separate PowerShell, user-approved local Development startup with writes/background behavior disabled:
+
+```powershell
+dotnet run `
+  --project 'C:\Sites\stock-flow\src\StockFlow.API\StockFlow.API.csproj' `
+  --launch-profile https `
+  -- `
+  --urls=https://localhost:7167 `
+  --BackgroundJobs:Enabled=false `
+  --SeedDevelopmentData=false `
+  --ProvisionDevelopmentIdentity=false `
+  --ConfigureDemoMonitoring=false `
+  --RunDemoJob=false
+```
+
+Requires existing development configuration; never print connection strings/secrets. Do not start/stop services or send other requests without scope approval. Startup/environment flags are per invocation, no persistent backend config rewrite. Stop only your own server with Ctrl+C when finished.
+
+6. Approved read probe: curl.exe --silent --show-error --output NUL --write-out 'HTTP status: %{http_code}' https://localhost:7167/api/auth/me . Expected401 establishes transport/auth requirement, not sign-in. No -k/TLS bypass. Backend approved Development-only MobileDevelopment CORS origins https://localhost and http://localhost:8100, methodGET/headerAccept, no credentials. Runtime allowed origin401+ACAO, unrelated origin401 without ACAO and OPTIONS204 tested. Extend only for an approved later auth/write requirement; React proxy remains separate.
+7. Browser assembled client verified through DevTools dynamic import from Vite localhost8100. Packaged assembled client verified via explicitly approved fixed-endpoint temporary main hook, then hook removed, clean build/sync/native build/reinstall and source/dist/copied assets checked. Do not reintroduce permanent diagnostic functions/screens; any future temporary diagnostic requires approval and removal.
+
+Troubleshoot network failure in order: adb device/mapping; Windows Get-NetTCPConnection -LocalPort7167 -State Listen; safe Windows HTTPS401; DevTools network/TLS/CORS errors; certificate expiry/SAN/server selection/debug resource; exact origin/CORS headers. Fetch network category alone cannot distinguish every cause. Verified failure: missing mapping with active listener caused network; restore mapping recovered401. No TLS weakening.
+
+Important limitation: strict new debug config disables HTTP. Prior LAN HTTP LiveReload was verified before this config; it has not been reverified and may be blocked. Do not claim unchanged compatibility or broadly enable cleartext. Use packaged builds for current verified API path; investigate a separately approved HTTPS UI-development strategy if LiveReload is needed. Release API configuration/authentication remain future work.
+Task08 accepted closure2026-12-08: user explicitly deferred HTTPS LiveReload setup and accepted packaged builds as the verified workflow for now. Task08 complete with documented limitations; earlier pending-disposition notes are historical/superseded. Retain strict debug HTTPS trust; do not claim LAN HTTP/HTTPS LiveReload verified under new configuration. Next Task09 Authentication & Secure Session Handling, not started. See docs/handovers/task-08.md (handovers/task-08.md within docs).

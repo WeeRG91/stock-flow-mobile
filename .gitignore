@@ -50,3 +50,5 @@ npm-debug.log*
 *.keystore
 *.p12
 *.pfx
+
+/android/app/src/debug/res/raw/stockflow_dev.cer

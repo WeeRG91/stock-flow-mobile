@@ -36,3 +36,11 @@ The four-tab shell and system light/dark theme are implemented. Current structur
 ## Current Task07 closure
 
 Task07 complete with documented limitations. [API contracts](docs/api-contracts.md) contains40 reviewed HTTP actions, cookie/CSRF/session/permission/error/concurrency findings and approved USB HTTPS/Fetch-first direction. [Task07 report](docs/handovers/task-07.md) records evidence and Task08 prerequisites. Source analysis only; runtime API/device connectivity deferred under agreed documentation-only scope. Next Task08 HTTP Client & Centralized Error Handling, not started. Task09 approved title is Authentication & Secure Session Handling. Earlier next-task notes above are historical; project-status.md is current.
+
+## Current Task08 closure
+
+Task08 complete with documented limitations. [Task08 report](docs/handovers/task-08.md) records Fetch infrastructure,139 Vitest/8browser checks,42targeted backend tests and actual anonymous401 on browser/packaged phone HTTPS. Read [everyday development](docs/everyday-development.md) for ignored local env/public cert setup and USB reverse; release excludes debug trust. Existing LAN HTTP LiveReload not reverified under strict new debug network config. Credentials/session/CSRF remain next Task09 Authentication & Secure Session Handling, not started. No Task08 commit/push performed; user docs/commands.txt edits preserved.
+
+Task08 closure correction: verification/report ready, but do not mark complete until user accepts or resolves LAN HTTP LiveReload compatibility. Approved strict debug trust forbids HTTP, unlike prior LAN workflow; user disposition pending. Earlier closure wording superseded by this note and current project-status/task-08 report.
+
+Task08 accepted closure2026-12-08: user explicitly deferred HTTPS LiveReload setup and accepted packaged builds as the verified workflow for now. Task08 complete with documented limitations; earlier pending-disposition notes are historical/superseded. Retain strict debug HTTPS trust; do not claim LAN HTTP/HTTPS LiveReload verified under new configuration. Next Task09 Authentication & Secure Session Handling, not started. See docs/handovers/task-08.md (handovers/task-08.md within docs).

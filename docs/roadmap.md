@@ -11,8 +11,8 @@ Current2026-12-08. Earlier tasks retain their own handovers; this is a continuit
 |05|Automated Testing Foundation|Complete with limitations|
 |06|Mobile Application Shell, Navigation & Themes|Complete with limitations; Phase1 complete|
 |07|Existing Stock Flow API Contract Review|Complete with limitations; static review/runtime deferred by agreed scope|
-|08|HTTP Client & Centralized Error Handling|Next; Fetch-first approved, not started|
-|09|Authentication & Secure Session Handling|User-approved title/scope adjustment from token-storage-specific title; not started|
+|08|HTTP Client & Centralized Error Handling|Complete; HTTPS LiveReload deferred with user acceptance|
+|09|Authentication & Secure Session Handling|Next; approved revised scope, not started|
 |10|Session Lifecycle & Authentication State|Not started|
 |11|Authorization & Permission-Aware Navigation|Not started|
 |12–35|Original entries unavailable|Not reconstructed or assigned|
@@ -22,3 +22,8 @@ Original reference: ChatGPT Compare Vue React, https://chatgpt.com/c/6b11179c-33
 Approved2026-12-08: maintain numbering/sequence, Task09 reflects actual cookie authentication rather than assumed access/refresh tokens. USB+HTTPS and Fetch-first are design approvals. Any backend CORS/certificate/auth adaptation requires separately scoped explicit approval; no intermediate numbered task invented automatically. Task08 isolates transport/error work and has a visible live-connectivity checkpoint.
 
 Core reads depend on transport/auth/session/permission foundation; operational writes depend on exact concurrency/replay contracts. Counts/adjustments wait for completed public backend count integration; barcode resolution/offline/push need verified contracts, biometrics never substitutes for server session. Do not introduce planned features solely to fill the original task count. See api-contracts.md and handovers/task-07.md. Task08 not started automatically.
+Task08 closure2026-12-08: complete with documented limitations.139 Vitest(131HTTP/8component),8browser and user42targeted backend tests pass; actual browser/packaged HTTPS expected401, debug/release trust separation, hook removal and clean packaged smoke verified. Approved backend Development GET-only CORS; no auth/business integration/dependencies. Strict debug HTTP-disabled config means previous LAN HTTP LiveReload not reverified. Next Task09 Authentication & Secure Session Handling, not started. See handovers/task-08.md.
+
+Task08 closure correction: verification/report ready, but do not mark complete until user accepts or resolves LAN HTTP LiveReload compatibility. Approved strict debug trust forbids HTTP, unlike prior LAN workflow; user disposition pending. Earlier closure wording superseded by this note and current project-status/task-08 report.
+
+Task08 accepted closure2026-12-08: user explicitly deferred HTTPS LiveReload setup and accepted packaged builds as the verified workflow for now. Task08 complete with documented limitations; earlier pending-disposition notes are historical/superseded. Retain strict debug HTTPS trust; do not claim LAN HTTP/HTTPS LiveReload verified under new configuration. Next Task09 Authentication & Secure Session Handling, not started. See docs/handovers/task-08.md (handovers/task-08.md within docs).
