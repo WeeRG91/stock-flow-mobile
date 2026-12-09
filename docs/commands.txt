@@ -10,3 +10,9 @@ Format files:
 
 adb reverse tcp:7167 tcp:7167
 adb reverse --list
+
+npm.cmd run build
+.\node_modules\.bin\cap.cmd sync android
+Set-Location -LiteralPath 'C:\Sites\stock-flow-mobile\android'
+.\gradlew.bat assembleDebug
+adb install -r "C:\Sites\stock-flow-mobile\android\app\build\outputs\apk\debug\app-debug.apk"

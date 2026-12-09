@@ -1,46 +1,20 @@
 # Stock Flow Mobile
 
-A hands-on mobile warehouse/inventory project complementing Stock Flow. Reuse its ASP.NET Core API, PostgreSQL database, business rules and authorization. No duplicate backend. Existing web Task32 completion is not assumed; do not modify C:\Sites\stock-flow without approval.
+Ionic Vue/Capacitor mobile warehouse application using the existing Stock Flow ASP.NET Core API. Backend business rules and authorization remain authoritative.
 
-## Start here
+**Current2026-12-09:** Task09 Authentication & Secure Session Handling complete within the approved first-login scope. More -> Sign in -> CSRF/login/authenticated me -> Continue to Home works on the packaged physical Android device. App-wide session lifecycle is next Task10 and has not started; permissions follow in Task11.
 
-- [AGENTS.md](AGENTS.md): mandatory user-executed co-development workflow.
-- [Environment](docs/development-environment.md): observed toolchain/setup and historical addenda.
-- [Current status](docs/project-status.md).
-- [Testing foundation](docs/testing.md): commands, cleanup, coverage and scope limitations.
-- [Architecture](docs/architecture.md), [conventions](docs/development-conventions.md), [roadmap status](docs/roadmap.md).
-- [Everyday development](docs/everyday-development.md): verified commands, Live Reload and packaged restoration.
-- [Decisions](docs/technical-decisions.md) and [history](docs/task-history.md).
-- [Task 01](docs/handovers/task-01.md), [Task 02](docs/handovers/task-02.md), [Task 03](docs/handovers/task-03.md) handovers.
+- [Current status](docs/project-status.md) and [Task09 completion report](docs/handovers/task-09.md).
+- [Agent/co-development instructions](AGENTS.md): user production/device/Git work; assistant tests/docs delegation.
+- [Architecture](docs/architecture.md), [conventions](docs/development-conventions.md), [API contracts](docs/api-contracts.md).
+- [Environment](docs/development-environment.md) and [everyday development](docs/everyday-development.md): local ignored env/public debug certificate, USB HTTPS, packaged builds.
+- [Testing](docs/testing.md): typecheck/lint,207 Vitest and17 serial browser checks; browser auth synthetic, separate from physical login proof.
+- [Roadmap](docs/roadmap.md), [decisions](docs/technical-decisions.md) and [history](docs/task-history.md).
 
-Task 03 completed 2026-12-07. Physical packaged app and LAN Live Reload verified on Pixel 10 Android 17/API37. Capacitor core/CLI/Android8.6.3; Ionic Vue/router9.0.15; Vue3.5.47; TypeScript5.9.3; Vite8.4.1. Native build: Gradle8.14.3/AGP8.13.0/JDK21, SDK24/36/36. Dependency security findings remain unresolved; read handovers before upgrades or release claims.
+Configured HTTP client uses browser-managed secure HttpOnly cookies and CSRF; no JWT, manual token persistence, Pinia or native storage plugin. Local login-page state does not establish app-wide lifecycle/authorization handling. No session restoration/expiry/renewal/logout orchestration implemented yet.
 
-At project root: ionic.cmd serve --host=localhost for browser; ionic.cmd cap run android -l --external for verified trusted-LAN physical workflow after device/version/integration checks. Never expose dev server publicly. Stop Ionic server before Playwright; always restore packaged config, build, sync, native build and update app after Live Reload. Follow the detailed workflow rather than assuming stopping server alone is enough.
+Use npm.cmd and ionic.cmd under Windows PowerShell. Commands: npm.cmd run typecheck, npm.cmd run lint, npm.cmd run test:unit, npm.cmd run test:coverage, npm.cmd run test:e2e -- --workers=1, npm.cmd run build. Stop any Ionic dev server before browser tests. Tests intercept authentication requests and never require a real account.
 
-Checks: npm.cmd run lint, npm.cmd run test:unit, npm.cmd run test:e2e, npm.cmd run build. User runs individually and reviews results. Native wrapper builds from android. Git initialized but no staging/commit/remote performed. No Android Studio/emulator used.
+Packaged builds are the verified device workflow. HTTPS LiveReload explicitly deferred; prior LAN HTTP flow is incompatible with current strict debug trust and credentialed origin policy. Follow everyday-development.md; no Android Studio/emulator or TLS bypass. Debug certificate expires2027-01-22 and is local, not in Git.
 
-Planned future stack includes Composition API, Pinia and progressive native capabilities. No backend/business/auth/offline features implemented yet. Task 04 complete with documented limitations; architecture/restructuring and final Git checks passed. Full roadmap comparison deferred with user acceptance. Task 05 complete with documented limitations: automated testing/coverage/native build and user-confirmed physical smoke passed. Next: Task 06 — Mobile Application Shell, Navigation & Themes; not started.
-
-## Current frontend organization
-
-main.ts -> app/router -> features/home/pages/HomePage.vue. App.vue retains the Ionic shell; theme stays at src/theme; tests centralized. See architecture/conventions for actual versus future boundaries, and [Task 04 report](docs/handovers/task-04.md) for verification evidence and accepted limitations. Exact commands remain in docs/everyday-development.md.
-
-
-Task 05 adds npm.cmd run typecheck and npm.cmd run test:coverage. Coverage remains in ignored coverage/; component and browser coverage scopes differ. See [Task 05 completion report](docs/handovers/task-05.md). Existing native/Live Reload workflow is unchanged.
-
-## Current Task 06 update — 2026-12-08
-
-The four-tab shell and system light/dark theme are implemented. Current structure: app/router + app/layouts/MainTabs.vue, four feature pages and two shared presentation components. See current project-status.md and handovers/task-06.md; earlier next-task statements above are historical. Task06 is complete with documented limitations; Task07 — Existing Stock Flow API Contract Review is next and not started. Tests are delegated to the assistant; production edits/device deployment remain user-executed. Run browser checks with --workers=1 after stopping Ionic on this host.
-[Task06 completion report](docs/handovers/task-06.md): final8 component/8 browser tests, coverage and user-confirmed packaged lifecycle checks. Initial foundation phase complete within documented scope.
-
-## Current Task07 closure
-
-Task07 complete with documented limitations. [API contracts](docs/api-contracts.md) contains40 reviewed HTTP actions, cookie/CSRF/session/permission/error/concurrency findings and approved USB HTTPS/Fetch-first direction. [Task07 report](docs/handovers/task-07.md) records evidence and Task08 prerequisites. Source analysis only; runtime API/device connectivity deferred under agreed documentation-only scope. Next Task08 HTTP Client & Centralized Error Handling, not started. Task09 approved title is Authentication & Secure Session Handling. Earlier next-task notes above are historical; project-status.md is current.
-
-## Current Task08 closure
-
-Task08 complete with documented limitations. [Task08 report](docs/handovers/task-08.md) records Fetch infrastructure,139 Vitest/8browser checks,42targeted backend tests and actual anonymous401 on browser/packaged phone HTTPS. Read [everyday development](docs/everyday-development.md) for ignored local env/public cert setup and USB reverse; release excludes debug trust. Existing LAN HTTP LiveReload not reverified under strict new debug network config. Credentials/session/CSRF remain next Task09 Authentication & Secure Session Handling, not started. No Task08 commit/push performed; user docs/commands.txt edits preserved.
-
-Task08 closure correction: verification/report ready, but do not mark complete until user accepts or resolves LAN HTTP LiveReload compatibility. Approved strict debug trust forbids HTTP, unlike prior LAN workflow; user disposition pending. Earlier closure wording superseded by this note and current project-status/task-08 report.
-
-Task08 accepted closure2026-12-08: user explicitly deferred HTTPS LiveReload setup and accepted packaged builds as the verified workflow for now. Task08 complete with documented limitations; earlier pending-disposition notes are historical/superseded. Retain strict debug HTTPS trust; do not claim LAN HTTP/HTTPS LiveReload verified under new configuration. Next Task09 Authentication & Secure Session Handling, not started. See docs/handovers/task-08.md (handovers/task-08.md within docs).
+Capacitor core/CLI/Android8.6.3, Ionic Vue/router9.0.15, TypeScript5.9.3, Vite8.4.1. Existing dependency audit findings5moderate/1high remain unresolved; no release-security claim. Git main contains Task08 commit60c0935; Task09 source/tests/docs remain uncommitted at closure. Original roadmap12–35 unavailable; do not reconstruct.

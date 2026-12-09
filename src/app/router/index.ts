@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from '@ionic/vue-router';
 import type { RouteRecordRaw } from 'vue-router';
 
 import MainTabs from '@/app/layouts/MainTabs.vue';
+import LoginPage from '@/features/auth/pages/LoginPage.vue';
 import HomePage from '@/features/home/pages/HomePage.vue';
 import InventoryPage from '@/features/inventory/pages/InventoryPage.vue';
 import MorePage from '@/features/more/pages/MorePage.vue';
@@ -15,6 +16,11 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/home',
     redirect: '/tabs/home',
+  },
+  {
+    path: '/login',
+    name: 'Login',
+    component: LoginPage,
   },
   {
     path: '/tabs',

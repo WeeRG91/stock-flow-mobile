@@ -8,7 +8,7 @@ describe('configured apiClient', () => {
     vi.resetModules();
   });
 
-  test('uses the validated environment origin and normalizes a synthetic unauthorized response', async () => {
+  test('includes cookies for the validated API origin and normalizes a synthetic unauthorized response', async () => {
     vi.stubEnv('VITE_API_BASE_URL', 'https://api.example.invalid');
     const transport = vi
       .fn<typeof fetch>()
@@ -20,7 +20,7 @@ describe('configured apiClient', () => {
       failure: { kind: 'http', status: 401, traceId: 'synthetic-trace' },
     });
     expect(String(transport.mock.calls[0]![0])).toBe('https://api.example.invalid/api/auth/me');
-    expect(transport.mock.calls[0]![1]?.credentials).toBe('omit');
+    expect(transport.mock.calls[0]![1]?.credentials).toBe('include');
   });
 
   test('fails initialization when configuration is absent without sending a request', async () => {

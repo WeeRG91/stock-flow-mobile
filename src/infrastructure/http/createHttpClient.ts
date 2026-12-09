@@ -8,10 +8,21 @@ export interface HttpClient {
   request: (path: string, options?: HttpRequestOptions) => Promise<unknown>;
 }
 
+export interface HttpClientOptions {
+  readonly credentials?: 'omit' | 'include';
+}
+
 export function createHttpClient(
   config: ApiConfig,
   fetchImplementation: typeof fetch = globalThis.fetch.bind(globalThis),
+  clientOptions: HttpClientOptions = {},
 ): HttpClient {
+  const credentials = clientOptions.credentials ?? 'omit';
+
+  if (credentials !== 'omit' && credentials !== 'include') {
+    throw new Error('Unsupported HTTP credential mode.');
+  }
+
   async function request(path: string, options: HttpRequestOptions = {}): Promise<unknown> {
     const { url, init } = prepareRequest(config, path, options);
     const timeoutMs = options.timeoutMs ?? 15_000;
@@ -45,6 +56,7 @@ export function createHttpClient(
     try {
       const response = await fetchImplementation(url, {
         ...init,
+        credentials,
         signal: controller.signal,
       });
 

@@ -69,7 +69,7 @@ test('opens More directly and navigates back to Home', async ({ page }) => {
   await expect(page.getByRole('tab', { name: 'More', exact: true, selected: true })).toBeVisible();
   await expect(page.getByRole('tab', { selected: true })).toHaveCount(1);
   await expect(page.getByRole('heading', { name: 'More options', exact: true })).toBeVisible();
-  await expect(page.getByText('No additional options are available yet.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Sign in with your existing Stock Flow account.', { exact: true })).toBeVisible();
 
   await page.getByRole('tab', { name: 'Home', exact: true }).click();
   await expect(page).toHaveURL(/\/tabs\/home$/);

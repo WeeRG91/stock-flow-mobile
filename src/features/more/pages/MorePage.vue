@@ -4,13 +4,13 @@
 
     <ion-content class="ion-padding">
       <h1>More options</h1>
-      <p>Additional application options will be introduced in future tasks.</p>
-      <p>No additional options are available yet.</p>
+      <p>Sign in with your existing Stock Flow account.</p>
+      <ion-button router-link="/login">Sign in</ion-button>
     </ion-content>
   </ion-page>
 </template>
 
 <script setup lang="ts">
-import { IonContent, IonPage } from '@ionic/vue';
+import { IonContent, IonPage, IonButton } from '@ionic/vue';
 import AppPageHeader from '@/shared/components/AppPageHeader.vue';
 </script>
