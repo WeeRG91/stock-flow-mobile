@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 for (const entryPath of ['/', '/home']) {
   test(`shows the home page when visiting ${entryPath}`, async ({ page }) => {
@@ -69,7 +69,7 @@ test('opens More directly and navigates back to Home', async ({ page }) => {
   await expect(page.getByRole('tab', { name: 'More', exact: true, selected: true })).toBeVisible();
   await expect(page.getByRole('tab', { selected: true })).toHaveCount(1);
   await expect(page.getByRole('heading', { name: 'More options', exact: true })).toBeVisible();
-  await expect(page.getByText('Sign in with your existing Stock Flow account.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Signed in as Test Person.', { exact: true })).toBeVisible();
 
   await page.getByRole('tab', { name: 'Home', exact: true }).click();
   await expect(page).toHaveURL(/\/tabs\/home$/);

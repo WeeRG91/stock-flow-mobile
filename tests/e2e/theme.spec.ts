@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('updates page surfaces and selected tab when the system theme changes', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });

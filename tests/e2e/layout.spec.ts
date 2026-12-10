@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 test('keeps the placeholder and primary tabs usable at narrow and wider widths', async ({ page }) => {
   await page.goto('/tabs/products');

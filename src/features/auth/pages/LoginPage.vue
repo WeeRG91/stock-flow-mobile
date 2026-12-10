@@ -2,9 +2,6 @@
   <ion-page>
     <ion-header>
       <ion-toolbar>
-        <ion-buttons slot="start">
-          <ion-back-button default-href="/tabs/more" />
-        </ion-buttons>
         <ion-title>Sign in</ion-title>
       </ion-toolbar>
     </ion-header>
@@ -54,30 +51,32 @@
 
 <script setup lang="ts">
 import {
-  IonBackButton,
   IonButton,
-  IonButtons,
   IonContent,
   IonHeader,
   IonPage,
   IonTitle,
   IonToolbar,
+  onIonViewWillEnter,
   onIonViewWillLeave,
 } from '@ionic/vue';
-import { onUnmounted, ref } from 'vue';
+import { computed, onUnmounted, ref } from 'vue';
 
-import { authApi } from '../api';
-import type { CurrentUser } from '../contracts';
+import { useAuthSession } from '../useAuthSession';
 
 import { ApiError } from '@/infrastructure/http/ApiError';
 
+const session = useAuthSession();
+
 const email = ref('');
 const password = ref('');
-const pending = ref(false);
 const errorMessage = ref('');
-const currentUser = ref<CurrentUser | null>(null);
 
-let activeRequest: AbortController | undefined;
+const pending = computed(() => session.state.value.status === 'authenticating');
+const currentUser = session.user;
+
+let visible = true;
+let attempt = 0;
 
 async function signIn(): Promise<void> {
   if (pending.value || currentUser.value) {
@@ -91,18 +90,15 @@ async function signIn(): Promise<void> {
     return;
   }
 
-  const controller = new AbortController();
-  activeRequest = controller;
-  pending.value = true;
+  const currentAttempt = ++attempt;
 
   try {
-    const user = await authApi.signIn({ email: email.value, password: password.value }, controller.signal);
-
-    if (activeRequest === controller && !controller.signal.aborted) {
-      currentUser.value = user;
-    }
+    await session.signIn({
+      email: email.value,
+      password: password.value,
+    });
   } catch (error: unknown) {
-    if (activeRequest !== controller || controller.signal.aborted) {
+    if (!visible || attempt !== currentAttempt) {
       return;
     }
 
@@ -115,23 +111,22 @@ async function signIn(): Promise<void> {
       errorMessage.value = 'Sign-in could not be completed.';
     }
   } finally {
-    if (activeRequest === controller) {
+    if (visible && attempt === currentAttempt) {
       password.value = '';
-      pending.value = false;
-      activeRequest = undefined;
     }
   }
 }
 
 function clearPageState(): void {
-  activeRequest?.abort();
-  activeRequest = undefined;
+  visible = false;
+  ++attempt;
   password.value = '';
-  pending.value = false;
   errorMessage.value = '';
-  currentUser.value = null;
 }
 
+onIonViewWillEnter(() => {
+  visible = true;
+});
 onIonViewWillLeave(clearPageState);
 onUnmounted(clearPageState);
 </script>

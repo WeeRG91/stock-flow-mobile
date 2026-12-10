@@ -13,7 +13,7 @@ Current2026-12-09. Earlier tasks retain their own handovers; this is a continuit
 |07|Existing Stock Flow API Contract Review|Complete with limitations; static review/runtime deferred by agreed scope|
 |08|HTTP Client & Centralized Error Handling|Complete; HTTPS LiveReload deferred with user acceptance|
 |09|Authentication & Secure Session Handling|Complete within revised first-login scope; see task-09 handover|
-|10|Session Lifecycle & Authentication State|Not started|
+|10|Session Lifecycle & Authentication State|In progress; scope/architecture approved2026-12-09|
 |11|Authorization & Permission-Aware Navigation|Not started|
 |12–35|Original entries unavailable|Not reconstructed or assigned|
 
@@ -30,3 +30,15 @@ Task08 accepted closure2026-12-08: user explicitly deferred HTTPS LiveReload set
 ## Task09 closure — 2026-12-09
 
 Task09 Authentication & Secure Session Handling complete within revised approved first-login scope. User verified packaged admin login, Continue to Home/tabs, form/Back/password cleanup; USB HTTPS restored. Source/config reviewed, no credentials captured.207 Vitest/17browser/typecheck/lint/coverage pass;42targeted backend tests pass0fail/skip. User build241modules39.19s/sync0.086s/native24s94tasks/installSuccess. Synthetic browser checks are not real cookie/native tests. No new dependencies/Pinia/native storage/global session/guards/renewal/logout/permission UI. Existing audit/warnings and HTTPS LiveReload deferral retained. Task09 uncommitted atop Task08 HEAD60c0935; user commands edits/preexisting backend stock-count work preserved. Next Task10 Session Lifecycle & Authentication State, not started. See handovers/task-09.md (docs/handovers/task-09.md from root). Earlier Task09 pending/unverified notes are historical, superseded by closure/current status.
+
+## Task10 closure — 2026-12-10
+
+Task10 complete within approved scope with documented limitations. See docs/handovers/task-10.md
+(from docs, handovers/task-10.md).398unit/26files,28synthetic browser/typecheck/lint pass;
+coverage94.31%statements/96.31%branches/87.30%functions/94.74%lines. User build254modules25.88s,
+sync0.397s App8.1.2, native1m2s124tasks/installSuccess; packaged login/Home,
+background/resume/logout/Back protection confirmed over USB HTTPS. Physical process-reopen,
+network interruption and timed expiry not separately verified. No credential persistence,
+renewal/backend changes/permission UI. Existing audit5moderate1high and warnings remain;
+HTTPS LiveReload deferred. Task10 unstaged/uncommitted; backend preexisting work preserved.
+Next Task11 Authorization & Permission-Aware Navigation, not started. Earlier pending notes historical.

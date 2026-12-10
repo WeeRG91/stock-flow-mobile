@@ -129,3 +129,7 @@ Task08 accepted closure2026-12-08: user explicitly deferred HTTPS LiveReload set
 ## Task09 packaged authentication verification — 2026-12-09
 
 Build -> cap sync android -> wrapper assembleDebug -> adb install -r remains user-executed. Keep backend localhost7167 HTTPS with jobs/seed/provisioning/demo flags disabled as above; restore adb reverse tcp:7167 tcp:7167 after reconnect and verify list. More -> Sign in using an existing approved development account -> verified identity -> Continue to Home/tabs observed successfully. Never send real credentials/cookie values to chat or logs. Local public certificate/env ignored; no TLS bypass. The account may remain authenticated in browser-managed cookies after leaving the page; no app-level logout/restore/expiry handling yet. Task10 must review actual backend/logout/CSRF behavior. Credentialed Development origin is https://localhost only; HTTP8100 login is unsupported. HTTPS LiveReload remains deferred.
+
+
+## Task10 packaged session checks
+Build, cap sync android, wrapper assembleDebug, adb install -r. Restore USB tcp7167 reverse after reconnect and run approved local HTTPS backend. App checks me at startup/foreground; uncertainty offers Retry; pending logout permits reconciliation only. Login/logout alter real account sessions: obtain scoped approval and enter credentials only on device. No renewal/persistence guarantee. HTTPS Live Reload deferred. See handovers/task-10.md.

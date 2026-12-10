@@ -25,6 +25,7 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/tabs',
     component: MainTabs,
+    meta: { requiresAuth: true },
     children: [
       {
         path: '',

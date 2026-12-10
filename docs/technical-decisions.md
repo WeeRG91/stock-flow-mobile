@@ -58,3 +58,24 @@ Task08 accepted closure2026-12-08: user explicitly deferred HTTPS LiveReload set
 ## Task09 closure — 2026-12-09
 
 Task09 Authentication & Secure Session Handling complete within revised approved first-login scope. User verified packaged admin login, Continue to Home/tabs, form/Back/password cleanup; USB HTTPS restored. Source/config reviewed, no credentials captured.207 Vitest/17browser/typecheck/lint/coverage pass;42targeted backend tests pass0fail/skip. User build241modules39.19s/sync0.086s/native24s94tasks/installSuccess. Synthetic browser checks are not real cookie/native tests. No new dependencies/Pinia/native storage/global session/guards/renewal/logout/permission UI. Existing audit/warnings and HTTPS LiveReload deferral retained. Task09 uncommitted atop Task08 HEAD60c0935; user commands edits/preexisting backend stock-count work preserved. Next Task10 Session Lifecycle & Authentication State, not started. See handovers/task-09.md (docs/handovers/task-09.md from root). Earlier Task09 pending/unverified notes are historical, superseded by closure/current status.
+## Task10 scope approved — 2026-12-09
+
+User approved a single application-owned Vue-reactive session owner (no Pinia), explicit state transitions, startup GET /me validation of any existing browser-managed cookie without adding credential persistence, centralized login/logout/current-context protected401 handling,403/login-failure separation, stale/duplicate guards, authentication-only guards for all /tabs routes and cached-user cleanup. Task11 retains permissions. Startup/foreground network uncertainty blocks protected presentation with Retry rather than asserting authenticated/invalid credentials.
+
+User approved a non-sensitive pending-logout marker only (no password/token/cookie/profile persistence), so failed remote logout clears local identity and blocks automatic session restoration across reopening until logout reconciliation. HttpOnly cookies cannot be deleted by app JavaScript; remote success remains necessary for confirmed sign-out. Backend logout updates security stamp and signs out, potentially affecting the account's other sessions; real-account logout verification requires separately scoped approval later.
+
+Native foreground validation selected via official @capacitor/app; registry latest-8 metadata8.1.2 peer core>=8.0.0 compatible with installed8.6.3. No plugin installed yet; user will perform explicit guided dependency/native steps. No backend changes,refresh protocol,credential storage,permission-aware UI or HTTPS LiveReload remediation approved.
+
+Fresh mobile baseline: typecheck/lint pass,207 Vitest/16files pass4.22s,17 browser/5files pass9.0s with1worker/synthetic API.42targeted backend tests are Task09 evidence, not rerun as Task10 baseline; backend source unchanged. Existing tooling audit5moderate/1high from Task08 remains unresolved, no fresh audit/remediation claim. Mobile clean main HEADaa580f4 Authentication integration, matching origin/main at review; historical Task09 uncommitted notes superseded. Backend main8dfd7aa dirty stock-count work/approved prior Program.cs CORS preserved. Task10 in progress; state model is next user implementation step. Test/document delegation persists.
+
+## Task10 closure — 2026-12-10
+
+Task10 complete within approved scope with documented limitations. See docs/handovers/task-10.md
+(from docs, handovers/task-10.md).398unit/26files,28synthetic browser/typecheck/lint pass;
+coverage94.31%statements/96.31%branches/87.30%functions/94.74%lines. User build254modules25.88s,
+sync0.397s App8.1.2, native1m2s124tasks/installSuccess; packaged login/Home,
+background/resume/logout/Back protection confirmed over USB HTTPS. Physical process-reopen,
+network interruption and timed expiry not separately verified. No credential persistence,
+renewal/backend changes/permission UI. Existing audit5moderate1high and warnings remain;
+HTTPS LiveReload deferred. Task10 unstaged/uncommitted; backend preexisting work preserved.
+Next Task11 Authorization & Permission-Aware Navigation, not started. Earlier pending notes historical.

@@ -1,8 +1,13 @@
+import { App as CapacitorApp } from '@capacitor/app';
 import { IonicVue } from '@ionic/vue';
 import { createApp } from 'vue';
 
 import App from './App.vue';
+import { authSession } from './app/authSession.js';
 import router from './app/router';
+import { installSessionNavigation } from './app/router/sessionNavigation.js';
+import { registerSessionLifecycle, sessionLifecycleKey } from './app/sessionLifecycle.js';
+import { authSessionKey } from './features/auth/useAuthSession.js';
 
 /* Core CSS required for Ionic components to work properly */
 import '@ionic/vue/css/core.css';
@@ -34,8 +39,24 @@ import '@ionic/vue/css/palettes/dark.system.css';
 /* Theme variables */
 import './theme/variables.css';
 
-const app = createApp(App).use(IonicVue).use(router);
+const sessionLifecycle = registerSessionLifecycle(authSession, CapacitorApp);
 
-router.isReady().then(() => {
-  app.mount('#app');
+const app = createApp(App)
+  .use(IonicVue)
+  .provide(authSessionKey, authSession)
+  .provide(sessionLifecycleKey, sessionLifecycle);
+
+const disposeSessionNavigation = installSessionNavigation(router, authSession);
+
+app.use(router);
+app.onUnmount(disposeSessionNavigation);
+app.onUnmount(() => {
+  // Disposal failure is reflected in lifecycle status; the app is unmounting.
+  void sessionLifecycle.dispose().catch(() => undefined);
 });
+
+// Startup failure is reflected in lifecycle status and presented by App.vue.
+void sessionLifecycle.ready.catch(() => undefined);
+
+app.mount('#app');
+void authSession.initialize();

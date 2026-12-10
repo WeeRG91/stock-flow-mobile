@@ -158,3 +158,138 @@ describe('authentication API', () => {
     expect(transport).not.toHaveBeenCalled();
   });
 });
+
+describe('current-user API', () => {
+  test('validates the current profile and forwards cancellation without signing in', async () => {
+    const request = vi.fn<HttpClient['request']>().mockResolvedValue(currentUser);
+    const signal = new AbortController().signal;
+    await expect(createAuthApi({ request }).getCurrentUser(signal)).resolves.toEqual(currentUser);
+    expect(request.mock.calls).toEqual([['/api/auth/me', { signal }]]);
+  });
+
+  test.each([null, {}, { ...currentUser, capabilities: null }])(
+    'rejects malformed current-user response %#',
+    async (value) => {
+      const request = vi.fn<HttpClient['request']>().mockResolvedValue(value);
+      await expect(createAuthApi({ request }).getCurrentUser()).rejects.toMatchObject({
+        failure: { kind: 'invalid-response' },
+      });
+      expect(request).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  test.each([
+    new ApiError({ kind: 'http', status: 401 }),
+    new ApiError({ kind: 'http', status: 403 }),
+    new ApiError({ kind: 'network' }),
+  ])('preserves current-user failure for the session owner: $message', async (error) => {
+    const request = vi.fn<HttpClient['request']>().mockRejectedValue(error);
+    await expect(createAuthApi({ request }).getCurrentUser()).rejects.toBe(error);
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('logout API', () => {
+  test('obtains a fresh CSRF token for each logout and sends no credentials in the body', async () => {
+    const signal = new AbortController().signal;
+    const secondCsrf = { ...csrf, requestToken: 'synthetic-new-identity-csrf' };
+    const request = vi
+      .fn<HttpClient['request']>()
+      .mockResolvedValueOnce(csrf)
+      .mockResolvedValueOnce(undefined)
+      .mockResolvedValueOnce(secondCsrf)
+      .mockResolvedValueOnce(undefined);
+    const api = createAuthApi({ request });
+    await expect(api.signOut(signal)).resolves.toBeUndefined();
+    await expect(api.signOut(signal)).resolves.toBeUndefined();
+    expect(request.mock.calls).toEqual([
+      ['/api/auth/csrf', { signal }],
+      ['/api/auth/logout', { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf.requestToken }, signal }],
+      ['/api/auth/csrf', { signal }],
+      ['/api/auth/logout', { method: 'POST', headers: { 'X-CSRF-TOKEN': secondCsrf.requestToken }, signal }],
+    ]);
+  });
+
+  test('rejects malformed CSRF data before sending logout', async () => {
+    const request = vi.fn<HttpClient['request']>().mockResolvedValue({ ...csrf, headerName: 'Authorization' });
+    await expect(createAuthApi({ request }).signOut()).rejects.toMatchObject({ failure: { kind: 'invalid-response' } });
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  test('does not send logout if CSRF retrieval fails', async () => {
+    const error = new ApiError({ kind: 'network' });
+    const request = vi.fn<HttpClient['request']>().mockRejectedValue(error);
+    await expect(createAuthApi({ request }).signOut()).rejects.toBe(error);
+    expect(request).toHaveBeenCalledTimes(1);
+  });
+
+  test.each([
+    new ApiError({ kind: 'http', status: 400 }),
+    new ApiError({ kind: 'http', status: 401 }),
+    new ApiError({ kind: 'http', status: 403 }),
+    new ApiError({ kind: 'http', status: 500 }),
+    new ApiError({ kind: 'network' }),
+    new ApiError({ kind: 'timeout' }),
+    new ApiError({ kind: 'cancelled' }),
+  ])('leaves logout failure interpretation to the session owner without retry: $message', async (error) => {
+    const request = vi.fn<HttpClient['request']>().mockResolvedValueOnce(csrf).mockRejectedValueOnce(error);
+    await expect(createAuthApi({ request }).signOut()).rejects.toBe(error);
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
+  test.each([null, {}, { success: true }])(
+    'rejects an unexpected logout payload %# instead of claiming confirmed success',
+    async (value) => {
+      const request = vi.fn<HttpClient['request']>().mockResolvedValueOnce(csrf).mockResolvedValueOnce(value);
+      await expect(createAuthApi({ request }).signOut()).rejects.toMatchObject({
+        failure: { kind: 'invalid-response' },
+      });
+      expect(request).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  test('handles actual HTTP204 through the real executor with cookies and CSRF', async () => {
+    const transport = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(jsonResponse(csrf))
+      .mockResolvedValueOnce(new Response(null, { status: 204 }));
+    const client = createHttpClient(createApiConfig('https://api.example.invalid'), transport, {
+      credentials: 'include',
+    });
+    await expect(createAuthApi(client).signOut()).resolves.toBeUndefined();
+    expect(transport).toHaveBeenCalledTimes(2);
+    expect(String(transport.mock.calls[1]![0])).toBe('https://api.example.invalid/api/auth/logout');
+    const options = transport.mock.calls[1]![1];
+    expect(options).toMatchObject({ method: 'POST', credentials: 'include', redirect: 'error' });
+    expect(new Headers(options?.headers).get('X-CSRF-TOKEN')).toBe(csrf.requestToken);
+    expect(options?.body).toBeUndefined();
+  });
+
+  test('cancellation during CSRF retrieval prevents the logout POST', async () => {
+    const controller = new AbortController();
+    const transport = vi.fn<typeof fetch>().mockImplementationOnce(async () => {
+      controller.abort();
+      return jsonResponse(csrf);
+    });
+    const client = createHttpClient(createApiConfig('https://api.example.invalid'), transport, {
+      credentials: 'include',
+    });
+    await expect(createAuthApi(client).signOut(controller.signal)).rejects.toMatchObject({
+      failure: { kind: 'cancelled' },
+    });
+    expect(transport).toHaveBeenCalledTimes(1);
+  });
+
+  test.each(['getCurrentUser', 'signOut'] as const)('pre-aborted %s sends no network request', async (operation) => {
+    const controller = new AbortController();
+    controller.abort();
+    const transport = vi.fn<typeof fetch>();
+    const client = createHttpClient(createApiConfig('https://api.example.invalid'), transport, {
+      credentials: 'include',
+    });
+    await expect(createAuthApi(client)[operation](controller.signal)).rejects.toMatchObject({
+      failure: { kind: 'cancelled' },
+    });
+    expect(transport).not.toHaveBeenCalled();
+  });
+});
